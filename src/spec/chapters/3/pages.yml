@@ -1,0 +1,22 @@
+- title: The 10 Elements of Crystal
+  doc: module-types.md
+- title: Applications ("apps")
+  doc: apps.md
+- title: Configurations ("configs")
+  doc: configs.md
+- title: Documents ("docs")
+  doc: docs.md
+- title: Generators ("gens")
+  doc: gens.md
+- title: Helpers ("helpers")
+  doc: helpers.md
+- title: Packages ("packs")
+  doc: packs.md
+- title: Processors ("procs")
+  doc: procs.md
+- title: Schematics ("schemas")
+  doc: schemas.md
+- title: Specifications ("specs")
+  doc: specs.md
+- title: Tests ("tests")
+  doc: tests.md

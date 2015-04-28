@@ -1,0 +1,10 @@
+name: crystal-wiki
+type: application
+version: 0.1.0
+description: 'Wiki for [Crystal](http://crystal.sh)'
+
+modules:
+  configurations:
+    studiotate: latest
+  generators:
+    wiki: latest
