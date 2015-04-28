@@ -7,4 +7,6 @@ modules:
   configurations:
     studiotate: latest
   generators:
-    wiki: latest
+    wiki:
+      path: .
+      version: latest
