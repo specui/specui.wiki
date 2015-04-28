@@ -1,26 +1,28 @@
-- [Setup](#chapter-1)
+Setup
 
-  - [Prereqs](prereqs)
-  - [Install](install)
+- [Prerequisites](prereqs)
+- [Installation](install)
 
+Usage
 
-- [Usage](#chapter-2)
+- [Command Line](cli)
 
-  - [Command Line](usage)
+Elements
 
+- [10 Elements of Crystal](elements)
+- [Applications](apps)
+- [Configurations](configs)
+- [Documents](docs)
+- [Generators](gens)
+- [Helpers](helpers)
+- [Packages](packs)
+- [Processors](procs)
+- [Schematics](schemas)
+- [Tests](tests)
 
-- [Elements](#chapter-3)
+Modules
 
-  - [The 10 Elements of Crystal](module-types)
-  - [Applications ("apps")](apps)
-  - [Configurations ("configs")](configs)
-  - [Documents ("docs")](docs)
-  - [Generators ("gens")](gens)
-  - [Helpers ("helpers")](helpers)
-  - [Packages ("packs")](packs)
-  - [Processors ("procs")](procs)
-  - [Schematics ("schemas")](schemas)
-  - [Specifications ("specs")](specs)
-  - [Tests ("tests")](tests)
-
+- [Using Modules](using)
+- [Creating Modules](creating)
+- [Publishing Modules](publishing)
 

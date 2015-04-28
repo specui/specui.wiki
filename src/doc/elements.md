@@ -1,4 +1,4 @@
-# The 10 Elements of Crystal
+# 10 Elements of Crystal
 
 There are 10 elements that make up [Crystal](#crystal). Each has its own purpose and can be [modularized](#modules) for re-usability, portability and uniformity.
 

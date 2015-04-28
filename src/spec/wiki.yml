@@ -1,1 +1,25 @@
-title: Crystal
+chapters:
+- title: Setup
+  pages:
+  - doc: prereqs
+  - doc: install
+- title: Usage
+  pages:
+  - doc: cli
+- title: Elements
+  pages:
+  - doc: elements
+  - doc: elements/apps
+  - doc: elements/configs
+  - doc: elements/docs
+  - doc: elements/gens
+  - doc: elements/helpers
+  - doc: elements/packs
+  - doc: elements/procs
+  - doc: elements/schemas
+  - doc: elements/tests
+- title: Modules
+  pages:
+  - doc: modules/using
+  - doc: modules/creating
+  - doc: modules/publishing
