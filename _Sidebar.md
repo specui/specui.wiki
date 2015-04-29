@@ -1,7 +1,14 @@
-Setup
+Introduction
+
+- [What Is Crystal?](home)
+- [How It Works](how)
+- [Features](features)
+
+Getting Started
 
 - [Prerequisites](prereqs)
 - [Installation](install)
+- [Quickstart](quickstart)
 
 Usage
 
@@ -9,7 +16,7 @@ Usage
 
 Elements
 
-- [10 Elements of Crystal](elements)
+- [Elements of Crystal](elements)
 - [Applications](apps)
 - [Configurations](configs)
 - [Documents](docs)

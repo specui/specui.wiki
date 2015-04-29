@@ -1,16 +1,80 @@
 # <img height="32" src="https://s3.amazonaws.com/crystal-img/gen.svg" style="float: right" /> Generators
 
-Generators generate code.
+Generators generate code and other files.
 
-They take input from your Specifications and validate them against your Schematics. Then they use Processors to manipulate your specs before generation and Helpers to manipulate your specs during generation.
+They take input from your [Specifications](specs) and manipulate them using [Processors](procs). Then they validate them against your [Schematics](schemas). Finally they use a [templating engine](gens#templating-engine) to generate the output and [Helpers](helpers) to extend the logic of your templates during generation.
 
-They are code templates written in any language you choose. They use Handlebars templating to make it easy to customize both your input and your output.
+(show flowchart)
 
-They are the perfect blend of high level and low level development. And the most important part of Crystal.
+They are the perfect blend of high level and low level development. They are the most important element of Crystal.
 
-# Standard Generators
+## Standard Generators
 
-# Modular Generators
+Standard Generators gives you the power of Generators but isolates them to your module, so they cannot be used for other modules.
+
+Generators can be added to your module's `src/gen` folder:
+
+```sh
+src/
+  gen/
+    readme.hbs
+```
+
+Then you can add it to your module's [Crystal Config](config) file:
+
+```yaml
+name: my-app
+type: application
+version: 1.0.0
+src:
+  gen:
+    readme:
+      dest: README.md
+```
+
+Now run `crystal build` to use your generator in your module:
+
+```sh
+lib/
+  README.md
+```
+
+## Modular Generators
+
+Modular Generators gives you the power of Generators and modularizes them, so you can use them in other modules.
+
+In this case, the module's `type` should always be `generator`:
+
+```yaml
+name: readme-gen
+type: generator
+version: 1.0.0
+src:
+  gen:
+    readme:
+      dest: README.md
+```
+
+Once this Generator is published, you can use it in other modules:
+
+```yaml
+name: my-app
+type: application
+version: 1.0.0
+description: an application
+modules:
+  generators:
+    readme:
+      path: .
+      version: latest
+src:
+  spec:
+    badges:
+    - name: Travis
+      title: Build Status
+      image: https://travis-ci.org/studiotate/crystal-js.svg?branch=master
+      url:  https://travis-ci.org/studiotate/crystal-js
+```
 
 Let's take a look at a simple example of a markdown generator that shows some info about the module using it:
 
@@ -37,9 +101,10 @@ modules:
       path: .
       spec:
         badges:
-          - name: Test
-            title:
-            url:
+        - name: Travis
+          title: Build Status
+          image: https://travis-ci.org/studiotate/crystal-js.svg?branch=master
+          url: https://travis-ci.org/studiotate/crystal-js
       version: latest
 ```
 
@@ -50,10 +115,10 @@ Now this can be added to your generator file:
 ```mustache
 # {{{@name}}} v{{{@version}}}
 
-{{{@description}}}
+{{{@name}}} is {{{@description}}}.
 
 {{#each badges}}
-[{{{name}}}]({{{url}}})
+[![{{{title}}}]({{{image}}})]({{{url}}})
 {{/each}}
 ```
 
@@ -64,15 +129,75 @@ Finally build your file and inspect your new `README.md` file:
 
 my-app is an application.
 
-[Test]()
+[![Build Status](https://travis-ci.org/studiotate/crystal-js.svg?branch=master)](https://travis-ci.org/studiotate/crystal-js)
 ```
 
-The output should look like:
+## Generator Engines
 
-# my-app v1.0.0
+Crystal supports the following templating engines:
 
-my-app is an application.
+<table>
+  <tr>
+    <th>Option</th>
+    <th>Engine</th>
+  </tr>
+  <tr>
+    <td>`handlebars`</td>
+    <td>Handlebars (Default)</td>
+  </tr>
+  <tr>
+    <td>`ejs`</td>
+    <td>EJS</td>
+  </tr>
+  <tr>
+    <td>`hogan`</td>
+    <td>Hogan</td>
+  </tr>
+  <tr>
+    <td>`jade`</td>
+    <td>Jade</td>
+  </tr>
+  <tr>
+    <td>`jazz`</td>
+    <td>Jazz</td>
+  </tr>
+  <tr>
+    <td>`liquor`</td>
+    <td>Liquor</td>
+  </tr>
+  <tr>
+    <td>`mustache`</td>
+    <td>Mustache</td>
+  </tr>
+  <tr>
+    <td>`walrus`</td>
+    <td>Walrus</td>
+  </tr>
+</table>
 
-[Test]()
+In order to specify a templating engine, use the `engine` option:
+
+**crystal.yml:**
+
+```yaml
+name: my-gen
+type: generator
+version: 1.0.0
+src:
+  gen:
+    readme:
+      dest: README.md
+      engine: ejs
+```
+
+Now your `readme` generator will use the `ejs` templating engine (extension is resolved automatically):
+
+**src/gen/readme.ejs:**
+
+```ejs
+# <%= name %> v<%= version %>
+
+<%= description %>
+```
 
 # Passing Generators to Other Modules

@@ -1,9 +1,5 @@
 # <img height="32" src="https://s3.amazonaws.com/crystal-img/spec.svg" style="float: right" /> Specifications
 
-<div align="center">
-  
-</div>
-
 A *Specification* (or "spec") defines what an [Application](#apps) is expected to do.
 
 Much like a technical specification used in computer science, it is one or more files that defines a set of requirements that the App must follow.

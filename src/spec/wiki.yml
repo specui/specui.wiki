@@ -1,8 +1,14 @@
 chapters:
-- title: Setup
+- title: Introduction
+  pages:
+  - doc: home
+  - doc: how
+  - doc: features
+- title: Getting Started
   pages:
   - doc: prereqs
   - doc: install
+  - doc: quickstart
 - title: Usage
   pages:
   - doc: cli

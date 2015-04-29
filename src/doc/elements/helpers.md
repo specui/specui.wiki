@@ -1,41 +1,82 @@
 # <img height="32" src="https://s3.amazonaws.com/crystal-img/helper.svg"  style="float: right" /> Helpers
 
-Helpers are used by Generators during the generation process. They work the same as helpers for Handlebars.
+Helpers are used by [Generators](gens) during the generation process for various [Engines](engines).
+
+They are written in JavaScript or CoffeeScript.
 
 ## Directory
 
 ## Standard Helpers
 
-Here is an example of a link helper:
+Helpers are added to your `src/helper` directory such as:
 
 ```sh
 src/
   helper/
-    link.js
+    bold.coffee
+    link.coffee
 ```
 
-```js
-module.exports = function(text, url) {
-  text = Handlebars.Utils.escapeExpression(text);
-  url  = Handlebars.Utils.escapeExpression(url);
-  
-  var result = '<a href="' + url + '">' + text + '</a>';
+**src/header/bold.coffee:**
 
-  return new Handlebars.SafeString(result);
-};
+```coffee
+module.exports = (text) ->
+  "<b>#{text}</b>"
+```
+
+**src/header/link.coffee:**
+
+```coffee
+module.exports = (text, url) ->
+  "<a href=\"#{url}\">#{text}</a>"
+```
+
+Now you can use each helper during in your Generator:
+
+```mustache
+<header>
+  {{#bold 'Title'}}
+  {{#link 'Go Home' '/'}}
+</header>
+```
+
+Then the output would be:
+
+```html
+<header>
+  <b>Title</b>
+  <a href="/">Go Home</a>
+</header>
 ```
 
 ## Modular Helpers
 
+Helpers can be modularized:
+
 ```yml
-name: my-app
+name: my-helper
+type: helper
+version: 1.0.0
+src:
+  helper:
+    bold:
+      name: bold
+    link:
+      name: link
+```
+
+Helpers can be added to [Generators](gens) via the [Crystal Config](config):
+
+```yml
+name: my-gen
+type: generator
 version: 1.0.0
 modules:
   helpers:
     link: latest
 ```
 
-Generator Template:
+Now the helper can be used for your Generator:
 
 ```mustache
 <header>
@@ -43,7 +84,7 @@ Generator Template:
 </header>
 ```
 
-File Output:
+The output would then be:
 
 ```html
 <header>
