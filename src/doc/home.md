@@ -1,6 +1,6 @@
 # Introduction to Crystal
 
-Crystal is an open source code generator for every language and platform. Developers use Crystal to build better software faster than ever before.
+[Crystal](https://crystal.sh) is an open source code generator for every language and platform. Developers use Crystal to build better software faster than ever before.
 
 Crystal unifies all programming languages and technologies by combining Configuration with Code. This makes it the perfect blend of high level and low level development which can be broken down into 3 parts:
 
