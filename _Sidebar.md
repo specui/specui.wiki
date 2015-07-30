@@ -16,8 +16,9 @@ Usage
 
 Modules
 
+- [Schematics](schemas)
 - [Generators](gens)
 - [Engines](engines)
 - [Helpers](helpers)
 - [Processors](procs)
-- [Schematics](schemas)
+- [Transformers](transformers)
