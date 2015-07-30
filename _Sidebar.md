@@ -1,6 +1,6 @@
 Introduction
 
-- [What Is Crystal?](home)
+- [Introduction to Crystal](home)
 - [How It Works](how)
 - [Features](features)
 
