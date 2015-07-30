@@ -1,10 +1,6 @@
 # Quickstart
 
-Install Crystal via NPM:
-
-```sh
-npm install crystal -g
-```
+Install [Crystal](install).
 
 Crystal can be added to a new or existing project. Run this command in a directory of the project (usually the root directory):
 
