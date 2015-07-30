@@ -18,17 +18,23 @@ crystal init
 
 This command adds a [Crystal Config](config) file to the working directory (`~/my-app` in this example).
 
-Now add a generator to your project:
+Now add the `readme.md` generator to your project:
 
 ```yaml
-name: my-app
-type: application
+id: my.app
+name: My Application
 version: 1.0.0
 description: my application
-generators:
-  readme:
-    path: .
-    version: latest
+modules:
+  readme.md: latest
+imports:
+  readme: readme.md.Generator
+outputs:
+  - generator: readme
+    spec:
+      name: $name
+      version: $version
+      description: $description
 ```
 
 Build your project:
