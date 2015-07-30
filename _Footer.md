@@ -1,1 +1,1 @@
-Copyright © 2015 Studio Tate
+Copyright © 2015 Crystal
